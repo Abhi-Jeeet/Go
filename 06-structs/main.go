@@ -23,6 +23,22 @@ func main(){
 		Available:   true,
 		ContextSize : 8192,
 	}
+
+	//Multiple models using a slice of structs
+	models:=[]Model{
+
+		{	Name : "llama",
+			Provider : "ollama",
+			Available : false,
+			ContextSize: 8192,
+		},
+		{
+			Name:         "qwen",
+			Provider:     "ollama",
+			Available:    true,
+			ContextSize: 16384,
+		},
+	}
 	//Changing the fields
 	model.Available = false;
 	model.Provider = "Local-Runtime";
@@ -34,5 +50,10 @@ func main(){
 	fmt.Println(model.Available);
 	fmt.Println(model.ContextSize);
 	printModel(model);
+
+	//Iterating over Slice Struct
+	for _, model := range models {
+    fmt.Println(model.Name, model.Available)
+}
 
 }
